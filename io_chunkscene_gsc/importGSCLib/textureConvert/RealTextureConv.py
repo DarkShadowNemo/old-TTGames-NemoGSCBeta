@@ -3,6 +3,11 @@ import os
 import bpy
 import math
 from io import BytesIO as bio
+try:
+    from PIL import Image
+    blender_image = True
+except:
+    ModuleNotFoundError: blender_image = False
 
 def read_tst(f):
     f.seek(0)
@@ -62,47 +67,85 @@ def read_tst(f):
                 zero11 = unpack("<I", f.read(4))[0]
                 palleteOffset = unpack("<H", f.read(2))[0]
                 f.seek(14,1)
-                if palleteOffset == 0x8080:
-                    numColors = 256
+                if blender_image:
+                    if type5 == 3:
+                        if palleteOffset == 0x8080:
+                            numColors = 256
 
-                    parts = numColors // 32
-                    stripes = 2
-                    colors = 8
-                    blocks_ = 2
+                            parts = numColors // 32
+                            stripes = 2
+                            colors = 8
+                            blocks_ = 2
 
-                    raw_pallete = [
-                        unpack("4B", f.read(4))
-                        for _ in range(numColors)
-                    ]
-                    pallete = []
+                            raw_pallete = [
+                                unpack("4B", f.read(4))
+                                for _ in range(numColors)
+                            ]
+                            pallete = []
 
-                    for part in range(parts):
-                        for block in range(blocks_):
-                            for stripe in range(stripes):
-                                for color in range(colors):
-                                    idx = (
-                                        part * colors * stripes * blocks_
-                                        + block * colors
-                                        + stripe * stripes * colors
-                                        + color
+                            for part in range(parts):
+                                for block in range(blocks_):
+                                    for stripe in range(stripes):
+                                        for color in range(colors):
+                                            idx = (
+                                                part * colors * stripes * blocks_
+                                                + block * colors
+                                                + stripe * stripes * colors
+                                                + color
+                                            )
+
+                                            r,g,b,a = raw_pallete[idx]
+                                            pallete.append((r/255,g/255,b/255,a/127))
+
+                            f.seek(32,1)
+                            size1abc = unpack("<I", f.read(4))[0]
+                            size2abc = unpack("<I", f.read(4))[0]
+                            type1abc = unpack("<I", f.read(4))[0]
+                            type2abc = unpack("<I", f.read(4))[0]
+                            if type2abc != 0:
+                                padsize1 = unpack("<I", f.read(4))[0]
+                                f.seek(padsize1,1)
+                                f.seek(96,1)
+                            elif type2abc == 0:
+                                f.seek(96,1)
+
+                            indexed_data = f.read(width*height)
+                            pixels=[]
+                            for idx in indexed_data:
+                                r,g,b,a = pallete[idx]
+                                pixels.extend((r,g,b,a))
+                                
+                            if len(pixels) == width*height*4:
+                                
+
+                                pil_image = Image.frombytes(
+                                        "P",
+                                        (width, height),
+                                        indexed_data
                                     )
 
-                                    r,g,b,a = raw_pallete[idx]
-                                    pallete.append((r/255,g/255,b/255,a/127))
+                                    rgba_pallete = bytes(
+                                        c for rgba in pallete for c in rgba
+                                        )
+                                    pil_image.putpalette(
+                                        rgba_pallete,
+                                        rawmode="RGBA"
+                                        )
 
-                    indexed_data = f.read(width*height)
-                    pixels=[]
-                    for idx in indexed_data:
-                        r,g,b,a = pallete[idx]
-                        pixels.extend((r,g,b,a))
-                        
-                    if len(pixels) == width*height*4:
-                        
+                                    pil_image = pil_image.convert("RGBA")
 
-                        texture = bpy.data.images.new(name="GSC_0x8080",width=height,height=width,alpha=True)
-                        texture.pixels.foreach_set(pixels)
-                        texture.update()
-                        texture.pack()
-                        f.seek(32,1)
-                    else:
-                        print(len(pixels))
+                                    pil_image = pil_image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+
+
+                                    pixels = [
+                                        c / (127 if i % 4 == 3 else 255)
+                                        for i, c in enumerate(pil_image.tobytes())
+                                    ]
+                                    
+
+                                    texture = bpy.data.images.new(name="GHG_0x8080",width=width,height=height,alpha=True)
+                                    texture.pixels.foreach_set(pixels)
+                                    texture.update()
+                                    texture.pack()
+                                else:
+                                    print(len(pixels))
