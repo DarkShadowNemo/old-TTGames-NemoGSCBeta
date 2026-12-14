@@ -3,6 +3,30 @@ import bpy
 import os
 import math
 import numpy as np
+from io import BytesIO as bio
+try:
+    from PIL import Image
+    blender_image = True
+except:
+    ModuleNotFoundError: blender_image = False
+
+def extract_texture(img):
+    if img.packed_file is not None:
+        source = bio(img.packed_file.data)
+
+    else:
+        source = bpy.path.abspath(img.filepath)
+    with Image.open(source) as pil_image:
+        with pil_image.convert("RGBA") as rgba:
+
+            width, height = rgba.size
+            r,g,b,a = rgba.getextrema()
+            texture_type = 2 + int(max(r[0], g[1], b[1]) > 0)
+            alpha_table = [round(i * 127 / 255) for i in range(256)]
+            rgba.putalpha(rgba.getchannel("A").point(alpha_table))
+            return height, width, rgba.tobytes(), texture_type
+
+
 
 def vertices_0x03010010380XX6C_(f):
     curve_t=0
@@ -54,283 +78,231 @@ def vertices_0x03010010380XX6C_(f):
     f.write(pack("<I", 16))
     f.write(pack("<I", 0))
     f.write(pack("<I", 0))
-    if len(bpy.data.images) != 0:
-        if len(bpy.data.images) == 1:
+    if blender_image:
+        if len(bpy.data.images) != 0:
+
+            tst0_start = f.tell()
             sizex=0
             imgSize1=0
-            for i, img in enumerate(bpy.data.images):
-                sizex+=img.size[0]*img.size[1]*4
             f.write(b"TST0")
-            f.write(pack("<I", sizex+80+192+16))
-            if img.size[1] == 256 and img.size[0] == 256:
-                f.seek(-4,1)
-                f.write(pack("<I", sizex+80+192+16+16))
-            f.write(pack("<I", 1))
             f.write(pack("<I", 0))
-            for i, img in enumerate(bpy.data.images):
-                if img.size[1] == 32 and img.size[0] == 32 or img.size[1] == 64 and img.size[0] == 64 or img.size[1] == 128 and img.size[0] == 128 or img.size[1] == 256 and img.size[0] == 256:
-                    pitch = (img.size[0]) * 4 // 4
-                    f.write(pack("<I", sizex+80+176))
-                    if img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-4,1)
-                        f.write(pack("<I", sizex+80+192))
-                    f.write(pack("<I", 8))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<H", img.size[1]))
-                    f.write(pack("<H", 1))
-                    f.write(pack("<H", img.size[0]))
-                    f.write(pack("<H", 0))
-                    if pitch < 256:
-                        f.write(pack("<I", pitch))
-                    else:
-                        if img.size[1] == 256 and img.size[0] == 256:
-                            f.write(pack("<I", pitch*4))
-                        else:
-                            f.write(pack("<I", 0))
-                    f.write(pack("B", 3))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0x81))
-                    f.write(pack("<I", 20+96+sizex+80))
-                    f.write(pack("<I", sizex))
-                    if img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-8,1)
-                        f.write(pack("<I", 20+96+sizex+80+16))
-                        f.write(pack("<I", sizex))
-                    f.write(pack("<I", 1))
-                    f.write(pack("<I", 1))
-                    f.write(pack("<I", 44))
-                    for i in range(44):
-                        f.write(pack("B", 0))
-                    if img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-44,1)
-                        f.seek(-12,1)
-                        f.write(pack("<I", 4))
-                        f.write(pack("<I", 4))
-                        f.write(pack("<I", 60))
-                        for i in range(60):
-                            f.write(pack("B", 0))
-                    f.write(pack("B", 5))
-                    f.write(pack("B", 1))
-                    if img.size[1] == 64 and img.size[0] == 64:
-                        f.seek(-1,1)
-                        f.write(pack("B", 4))
-                    elif img.size[1] == 128 and img.size[0] == 128:
-                        f.seek(-1,1)
-                        f.write(pack("B", 16))
-                    elif img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-1,1)
-                        f.write(pack("B", 64))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 96))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("B", 5))
-                    f.write(pack("B", 1))
-                    if img.size[1] == 64 and img.size[0] == 64:
-                        f.seek(-1,1)
-                        f.write(pack("B", 4))
-                    elif img.size[1] == 128 and img.size[0] == 128:
-                        f.seek(-1,1)
-                        f.write(pack("B", 16))
-                    elif img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-1,1)
-                        f.write(pack("B", 64))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 80))
-                    f.write(pack("<I", 32771))
-                    f.write(pack(">I", 16))
-                    f.write(pack("<I", 14))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 81))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", img.size[1]))
-                    f.write(pack("<I", img.size[0]))
-                    f.write(pack("<I", 82))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 83))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<H", int(0x80*2+img.size[1]*img.size[0]//512<<2//8//2<<7)))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 2048))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    #int(0xC0*2+32*32//1024<<4//8//4<<7)
-                    idx1 = 0
-                    idx2 = 1
-                    idx3 = 2
-                    idx4 = 3
-                    for y in range(int(img.size[1])):
-                        for x in range(int(img.size[0])):
-                            f.write(pack("B", int(255*img.pixels[idx1])))
-                            f.write(pack("B", int(255*img.pixels[idx2])))
-                            f.write(pack("B", int(255*img.pixels[idx3])))
-                            f.write(pack("B", int(127*img.pixels[idx4])))
-                            idx1+=4
-                            idx2+=4
-                            idx3+=4
-                            idx4+=4
-                        
-                    for i in range(80):
-                        f.write(pack("B", 0xCD))
-                        
-        elif len(bpy.data.images) != 0:
-            sizex=0
-            for i, img in enumerate(bpy.data.images):
-                sizex+=img.size[0]*img.size[1]*4
-            f.write(b"TST0")
-            if img.size[0] == 32 and img.size[1] == 32:
-                f.write(pack("<I", sizex+80*len(bpy.data.images)+192*len(bpy.data.images)+16))
-            elif img.size[0] == 64 and img.size[1] == 64:
-                f.write(pack("<I", sizex+80*len(bpy.data.images)+192*len(bpy.data.images)+16))
-            elif img.size[0] == 128 and img.size[1] == 128:
-                f.write(pack("<I", sizex+80*len(bpy.data.images)+192*len(bpy.data.images)+16))
-            elif img.size[0] == 256 and img.size[1] == 256:
-                f.write(pack("<I", sizex+80*len(bpy.data.images)+208*len(bpy.data.images)+16))
             f.write(pack("<I", len(bpy.data.images)))
             f.write(pack("<I", 0))
             for i, img in enumerate(bpy.data.images):
-                if img.size[1] == 32 and img.size[0] == 32 or img.size[1] == 64 and img.size[0] == 64 or img.size[1] == 128 and img.size[0] == 128 or img.size[1] == 256 and img.size[0] == 256:
-                    if img.size[0] == 32 and img.size[1] == 32:
-                        f.write(pack("<I", 4352))
-                    elif img.size[0] == 64 and img.size[1] == 64:
-                        f.write(pack("<I", 16640))
-                    elif img.size[0] == 128 and img.size[1] == 128:
-                        f.write(pack("<I", 65792))
-                    elif img.size[0] == 256 and img.size[1] == 256:
-                        f.write(pack("<I", 262416))
-                    f.write(pack("<I", 8))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<H", img.size[1]))
-                    f.write(pack("<H", 1))
-                    f.write(pack("<H", img.size[0]))
-                    f.write(pack("<H", 0))
-                    if img.size[0] == 32 and img.size[1] == 32:
-                        f.write(pack("<I", 32))
-                    elif img.size[0] == 64 and img.size[1] == 64:
-                        f.write(pack("<I", 64))
-                    elif img.size[0] == 128  and img.size[1] == 128:
-                        f.write(pack("<I", 128))
-                    elif img.size[0] == 256 and img.size[1] == 256:
-                        f.write(pack("<I", 1024))
-                    f.write(pack("B", 3))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0x81))
-                    if img.size[0] == 32 and img.size[1] == 32:
-                        f.write(pack("<I", 4292))
-                        f.write(pack("<I", 8192))
-                    elif img.size[0] == 64 and img.size[1] == 64:
-                        f.write(pack("<I", 16580))
-                        f.write(pack("<I", 16384))
-                    elif img.size[0] == 128 and img.size[1] == 128:
-                        f.write(pack("<I", 65732))
-                        f.write(pack("<I", 65536))
-                    elif img.size[0] == 256 and img.size[1] == 256:
-                        f.write(pack("<I", 262340))
-                        f.write(pack("<I", 262144))
-                    if img.size[0] == 32 and img.size[1] == 32:
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 44))
-                        for i in range(44):
-                            f.write(pack("B", 0))
-                    elif img.size[0] == 64 and img.size[1] == 64:
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 44))
-                        for i in range(44):
-                            f.write(pack("B", 0))
-                    elif img.size[0] == 128 and img.size[1] == 128:
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 1))
-                        f.write(pack("<I", 44))
-                        for i in range(44):
-                            f.write(pack("B", 0))
-                    elif img.size[0] == 256 and img.size[1] == 256:
-                        f.write(pack("<I", 4))
-                        f.write(pack("<I", 4))
-                        f.write(pack("<I", 60))
-                        for i in range(60):
-                            f.write(pack("B", 0))
-                    f.write(pack("B", 5))
-                    f.write(pack("B", 1))
-                    if img.size[1] == 64 and img.size[0] == 64:
-                        f.seek(-1,1)
-                        f.write(pack("B", 4))
-                    elif img.size[1] == 128 and img.size[0] == 128:
-                        f.seek(-1,1)
-                        f.write(pack("B", 16))
-                    elif img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-1,1)
-                        f.write(pack("B", 64))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 96))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("B", 5))
-                    f.write(pack("B", 1))
-                    if img.size[1] == 64 and img.size[0] == 64:
-                        f.seek(-1,1)
-                        f.write(pack("B", 4))
-                    elif img.size[1] == 128 and img.size[0] == 128:
-                        f.seek(-1,1)
-                        f.write(pack("B", 16))
-                    elif img.size[1] == 256 and img.size[0] == 256:
-                        f.seek(-1,1)
-                        f.write(pack("B", 64))
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 80))
-                    f.write(pack("<I", 32771))
-                    f.write(pack(">I", 16))
-                    f.write(pack("<I", 14))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 81))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", img.size[1]))
-                    f.write(pack("<I", img.size[0]))
-                    f.write(pack("<I", 82))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<I", 83))
-                    f.write(pack("<I", 0))
-                    f.write(pack("<H", int(0x80*2+img.size[1]*img.size[0]//512<<2//8//2<<7)))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 2048))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    f.write(pack("<H", 0))
-                    idx1 = 0
-                    idx2 = 1
-                    idx3 = 2
-                    idx4 = 3
-                    for y in range(int(img.size[1])):
-                        for x in range(int(img.size[0])):
-                            f.write(pack("B", int(255*img.pixels[idx1])))
-                            f.write(pack("B", int(255*img.pixels[idx2])))
-                            f.write(pack("B", int(255*img.pixels[idx3])))
-                            f.write(pack("B", int(127*img.pixels[idx4])))
-                            idx1+=4
-                            idx2+=4
-                            idx3+=4
-                            idx4+=4
-                        
-                    for i in range(80):
-                        f.write(pack("B", 0xCD))
+
+                height, width, texture_data, texture_type = extract_texture(img)
+
+                pitch = width * (1+3*int(width == height == 256))
+
+                texture_start = f.tell()
+
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 8))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+
+                tstsize1 = f.tell()
+                
+                f.write(pack("<H", img.size[1]))
+                f.write(pack("<H", 1))
+                f.write(pack("<H", img.size[0]))
+                f.write(pack("<H", 0))
+                f.write(pack("<I", pitch))
+                f.write(pack("B", 3))
+                f.write(pack("B", 0))
+                f.write(pack("B", 0))
+                f.write(pack("B", 0x81))
+                texture_start1 = f.tell()
+                f.write(pack("<I", 0))
+                f.write(pack("<I", img.size[1]*img.size[0]*4))
+                f.write(pack("<I", 1))
+                f.write(pack("<I", 1))
+                f.write(pack("<I", 44))
+                f.write(b"\x00" * 44)
+                tstsize2 = f.tell()
+                f.write(pack("B", 5))
+                f.write(pack("B", (height*width)//1024))
+                f.write(pack("B", 0))
+                f.write(pack("B", 96))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("B", 5))
+                f.write(pack("B", (height*width)//1024))
+                f.write(pack("B", 0))
+                f.write(pack("B", 80))
+
+                f.write(pack("B", texture_type))
+                f.write(pack("B", 128))
+                f.write(pack("<H", 0))
+                f.write(pack(">I", 16))
+                f.write(pack("<I", 14))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0x51))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", img.size[1]))
+                f.write(pack("<I", img.size[0]))
+                f.write(pack("<I", 0x52))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0x53))
+                f.write(pack("<I", 0))
+
+                f.write(pack("<H", int(0x80*2+img.size[1]*img.size[0]//512<<2//8//2<<7)))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 2048))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+
+                f.write(texture_data)
+
+                f.write(b"\xCD" * 80)
+
+                tstend1 = f.tell()
+                tst_s1 = tstend1 - texture_start
+                tst_s2 = tstend1 - texture_start1
+
+                f.seek(texture_start)
+                f.write(pack("<I", tst_s1))
+                f.seek(tstend1)
+
+                
+                f.seek(texture_start1)
+                f.write(pack("<I", tst_s2-60+16))
+                f.seek(tstend1)
+
+                del texture_data
+
+            tst0_end = f.tell()
+            tst0_size = tst0_end - tst0_start
+
+            f.seek(tst0_start+4)
+            f.write(pack("<I", tst0_size))
+            f.seek(tst0_end)
+
+    else:
+        if len(bpy.data.images) != 0:
+
+            tst0_start = f.tell()
+            sizex=0
+            imgSize1=0
+            f.write(b"TST0")
+            f.write(pack("<I", 0))
+            f.write(pack("<I", len(bpy.data.images)))
+            f.write(pack("<I", 0))
+            for i, img in enumerate(bpy.data.images):
+
+                width, height = img.size
+
+                pitch = width * (1+3*int(width == height == 256))
+
+                texture_start = f.tell()
+
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 8))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+
+                tstsize1 = f.tell()
+                
+                f.write(pack("<H", img.size[1]))
+                f.write(pack("<H", 1))
+                f.write(pack("<H", img.size[0]))
+                f.write(pack("<H", 0))
+                f.write(pack("<I", pitch))
+                f.write(pack("B", 3))
+                f.write(pack("B", 0))
+                f.write(pack("B", 0))
+                f.write(pack("B", 0x81))
+                texture_start1 = f.tell()
+                f.write(pack("<I", 0))
+                f.write(pack("<I", img.size[1]*img.size[0]*4))
+                f.write(pack("<I", 1))
+                f.write(pack("<I", 1))
+                f.write(pack("<I", 44))
+                f.write(b"\x00" * 44)
+                tstsize2 = f.tell()
+                f.write(pack("B", 5))
+                f.write(pack("B", (height*width)//1024))
+                f.write(pack("B", 0))
+                f.write(pack("B", 96))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("B", 5))
+                f.write(pack("B", (height*width)//1024))
+                f.write(pack("B", 0))
+                f.write(pack("B", 80))
+
+                f.write(pack("B", 3))
+                f.write(pack("B", 128))
+                f.write(pack("<H", 0))
+                f.write(pack(">I", 16))
+                f.write(pack("<I", 14))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0x51))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", img.size[1]))
+                f.write(pack("<I", img.size[0]))
+                f.write(pack("<I", 0x52))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0))
+                f.write(pack("<I", 0x53))
+                f.write(pack("<I", 0))
+
+                f.write(pack("<H", int(0x80*2+img.size[1]*img.size[0]//512<<2//8//2<<7)))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 2048))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+                f.write(pack("<H", 0))
+
+                idx1=0
+                idx2=1
+                idx3=2
+                idx4=3
+
+                for i in range(img.size[1]*img.size[0]):
+                
+                    f.write(pack("B", int(255*img.pixels[idx1])))
+                    f.write(pack("B", int(255*img.pixels[idx2])))
+                    f.write(pack("B", int(255*img.pixels[idx3])))
+                    f.write(pack("B", int(127*img.pixels[idx4])))
+                    idx1+=4
+                    idx2+=4
+                    idx3+=4
+                    idx4+=4
+
+                f.write(b"\xCD" * 80)
+
+                tstend1 = f.tell()
+                tst_s1 = tstend1 - texture_start
+                tst_s2 = tstend1 - texture_start1
+
+                f.seek(texture_start)
+                f.write(pack("<I", tst_s1))
+                f.seek(tstend1)
+
+                
+                f.seek(texture_start1)
+                f.write(pack("<I", tst_s2-60+16))
+                f.seek(tstend1)
+
+            tst0_end = f.tell()
+            tst0_size = tst0_end - tst0_start
+
+            f.seek(tst0_start+4)
+            f.write(pack("<I", tst0_size))
+            f.seek(tst0_end)
             
             
             
@@ -342,7 +314,7 @@ def vertices_0x03010010380XX6C_(f):
     TextureID=1
     MaterialNameID = 0
     texID=0
-    matID=0
+    matID=1
     BSDF = "Principled BSDF"
     maidx=0
     for i, mat in enumerate(bpy.data.meshes):
@@ -362,11 +334,9 @@ def vertices_0x03010010380XX6C_(f):
             if len(bpy.data.images) != 0:
                 f.write(pack("<I", texID))
                 texID+=1
-            elif len(bpy.data.images) == 1:
-                f.write(pack("<I", 0))
         elif len(bpy.data.images) == 0:
             f.write(pack("<I", 0))
-        f.write(pack("<I", matID+1))
+        f.write(pack("<I", matID))
         f.write(pack("B", 0xA6))
         f.write(pack("B", 255))
         f.write(pack("B", 0))
@@ -722,11 +692,13 @@ def vertices_0x03010010380XX6C_(f):
             indexFaces = -1
             facesAAA=[]
             a=0
+            normals_=[]
             for v in obdata.vertices:
                 f.write(pack("<f", v.co.x))
                 f.write(pack("<f", v.co.z))
                 f.write(pack("<f", v.co.y))
                 f.write(pack("<f", 0))
+                normals_.append([v.normal.x,v.normal.y,v.normal.z])
             for facs in obdata.polygons:
                 a=facs.vertices[0]
                 b=facs.vertices[1]
@@ -734,8 +706,6 @@ def vertices_0x03010010380XX6C_(f):
                 facesAAA.append(sorted([a,b,c]))
                 if facesAAA[0:5] == [[0, 1, 2], [1, 2, 3]]:
                     f.seek(-64,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                        
-
             _1index = 0
             if _1index == 0:
                 try:
@@ -2074,7 +2044,7 @@ def vertices_0x03010010380XX6C_(f):
                     except:
                         AttributeError
 
-            f.write(pack("<H", len(obdata.vertices)*2))
+            f.write(pack("<H", len(obdata.vertices)*2+1))
             
             f.write(pack("<H", 24581))
             f.write(pack("<I", 0))
@@ -2172,7 +2142,7 @@ def vertices_0x03010010380XX6C_(f):
                                 f.seek(-36,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
                                 f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-6].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-6].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])))
                             elif len(obdata.polygons) == 5:
-                                f.seek(-36,1);f.seek(-36,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                f.seek(-36,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
                                 if faces[0:11] == [[0, 1, 2], [4, 5, 6], [3, 4, 5], [6, 7, 8], [5, 6, 7]]:
                                     f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[7].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[7].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])))
                                 elif faces[0:11] == [[0, 1, 2], [3, 4, 5], [4, 5, 6], [5, 6, 7], [6, 7, 8]]:
@@ -2185,7 +2155,14 @@ def vertices_0x03010010380XX6C_(f):
                                     f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])))
                                 elif faces[0:11] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [5, 6, 7], [6, 7, 8]]:
                                     f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])))
-
+                                elif faces[0:11] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [3, 4, 5], [6, 7, 8]]:
+                                    f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-1].uv[1])))
+                                elif faces[0:11] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [6, 7, 8]]:
+                                    f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-1].uv[1])))
+                            elif len(obdata.polygons) == 3:
+                                f.seek(-36,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                if faces[0:5] == [[0, 1, 2], [3, 4, 5], [6, 7, 8]]:
+                                    f.seek(-36,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[-6].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[-6].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[6].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[6].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[7].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[7].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHx[8].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHx[8].uv[1])))
 
                 except:
                     AttributeError
@@ -2210,6 +2187,15 @@ def vertices_0x03010010380XX6C_(f):
                                     f.seek(-36,1);f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-6].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-6].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-6].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-6].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[3])))
                                 elif len(obdata.polygons) == 5:
                                     f.seek(-36,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                    if faces[0:11] == [[0, 1, 2], [4, 5, 6], [3, 4, 5], [6, 7, 8], [5, 6, 7]]:
+                                        f.seek(-36,1);f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[3])))
+                                    elif faces[0:11] == [[0, 1, 2], [3, 4, 5], [4, 5, 6], [5, 6, 7], [6, 7, 8]]:
+                                        f.seek(-36,1);f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[3].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[4].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[3])))
+                                    elif faces[0:11] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [6, 7, 8], [5, 6, 7]]:
+                                        f.seek(-36,1);f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[3])))
+                                    elif faces[0:11] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [5, 6, 7], [6, 7, 8]]:
+                                        f.seek(-36,1);f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[0].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[1].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[2].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[6].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[7].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[8].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-5].color[3])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[0])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[1])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[2])));f.write(pack("B", int(127*color_layerABCDEFGHx[-4].color[3])))
+
                     except:
                         AttributeError
                     
