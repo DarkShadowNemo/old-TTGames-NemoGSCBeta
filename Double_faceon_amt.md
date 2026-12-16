@@ -55,4 +55,36 @@
 21 is 595 	double faceon in total max
 
 
+22 is 872   double faceon in total max
+
+
+23 is 1278  double faceon in total max
+
+
+24 is 1873  double faceon in total max
+
+
+25 is 2745  double faceon in total max
+
+
+26 is 4023  double faceon in total max
+
+
+27 is 5896  double faceon in total max
+
+
+28 is 8641  double faceon in total max
+
+
+29 is 12664 double faceon in total max
+
+
+30 is 18560 double faceon in total max
+
 TODO
+
+
+
+when it reaches to 25 then highly compress to 3 to 25
+
+
