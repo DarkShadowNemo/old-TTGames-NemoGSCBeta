@@ -25,7 +25,7 @@
 11 is 13 	double faceon in total max
 
 
-12 is 13 	double faceon in total max
+12 is 19 	double faceon in total max
 
 
 13 is 18 	double faceon in total max
