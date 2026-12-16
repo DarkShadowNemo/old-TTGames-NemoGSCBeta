@@ -28,7 +28,7 @@
 12 is 19 	double faceon in total max
 
 
-13 is 18 	double faceon in total max
+13 is 28 	double faceon in total max
 
 
 14 is 41 	double faceon in total max
