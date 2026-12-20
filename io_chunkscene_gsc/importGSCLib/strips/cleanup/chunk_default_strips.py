@@ -155,6 +155,80 @@ def wholeChunk1_default(f):
     ft_def6=-2
     fu_def6=-1
 
+    fa_def6a=-9
+    fb_def6a=-8
+    fc_def6a=-7
+    fd_def6a=-6
+    fe_def6a=-5
+    ff_def6a=-4
+    fg_def6a=-5
+    fh_def6a=-4
+    fi_def6a=-3
+    fj_def6a=-4
+    fk_def6a=-3
+    fl_def6a=-2
+    fm_def6a=-3
+    fn_def6a=-2
+    fo_def6a=-1
+
+    fa_def6b=-9
+    fb_def6b=-8
+    fc_def6b=-7
+    fd_def6b=-8
+    fe_def6b=-7
+    ff_def6b=-6
+    fg_def6b=-5
+    fh_def6b=-4
+    fi_def6b=-3
+    fj_def6b=-4
+    fk_def6b=-3
+    fl_def6b=-2
+    fm_def6b=-3
+    fn_def6b=-2
+    fo_def6b=-1
+
+    fa_def6c=-9
+    fb_def6c=-8
+    fc_def6c=-7
+    fd_def6c=-8
+    fe_def6c=-7
+    ff_def6c=-6
+    fg_def6c=-7
+    fh_def6c=-6
+    fi_def6c=-5
+    fj_def6c=-4
+    fk_def6c=-3
+    fl_def6c=-2
+    fm_def6c=-3
+    fn_def6c=-2
+    fo_def6c=-1
+
+    fa_def6d=-9
+    fb_def6d=-8
+    fc_def6d=-7
+    fd_def6d=-8
+    fe_def6d=-7
+    ff_def6d=-6
+    fg_def6d=-7
+    fh_def6d=-6
+    fi_def6d=-5
+    fj_def6d=-6
+    fk_def6d=-5
+    fl_def6d=-4
+    fm_def6d=-3
+    fn_def6d=-2
+    fo_def6d=-1
+
+    fa_def6e=-9
+    fb_def6e=-8
+    fc_def6e=-7
+    fd_def6e=-6
+    fe_def6e=-5
+    ff_def6e=-4
+    fg_def6e=-3
+    fh_def6e=-2
+    fi_def6e=-1
+
     fa_def3a=-6
     fb_def3a=-5
     fc_def3a=-4
@@ -191,6 +265,21 @@ def wholeChunk1_default(f):
 
     verts_def6=[]
     faces_def6=[]
+
+    verts_def6a=[]
+    faces_def6a=[]
+
+    verts_def6b=[]
+    faces_def6b=[]
+
+    verts_def6c=[]
+    faces_def6c=[]
+
+    verts_def6d=[]
+    faces_def6d=[]
+
+    verts_def6e=[]
+    faces_def6e=[]
 
     verts_def5a=[]
     faces_def5a=[]
@@ -1188,10 +1277,386 @@ def wholeChunk1_default(f):
                         default_type44_9_1_1a = unpack("B", f.read(1))[0]
                         default_value13_9_1_1a = unpack("B", f.read(1))[0]
                         default_nz3_9_1_1a = unpack("<h", f.read(2))[0]
+                    for i in range(vertexCount3):
+                        f.seek(-16,1)
+                    for i in range(1):
+                        default_vx_1_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy_1_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz_1_1_1b = unpack("<f", f.read(4))[0]
+                        default_type4_1_1_1b = unpack("B", f.read(1))[0]
+                        default_value1_1_1_1b = unpack("B", f.read(1))[0]
+                        default_nz_1_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx1_2_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy1_2_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz1_2_1_1b = unpack("<f", f.read(4))[0]
+                        default_type41_2_1_1b = unpack("B", f.read(1))[0]
+                        default_value11_2_1_1b = unpack("B", f.read(1))[0]
+                        default_nz1_2_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx2_3_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy2_3_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz2_3_1_1b = unpack("<f", f.read(4))[0]
+                        default_type42_3_1_1b = unpack("B", f.read(1))[0]
+                        default_value12_3_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_3_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_4_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_4_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_4_1_1b = unpack("<f", f.read(4))[0]
+                        default_type43_4_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_4_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_4_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_5_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_5_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_5_1_1b = unpack("<f", f.read(4))[0]
+                        default_type44_5_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_5_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_5_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_6_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_6_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_6_1_1b = unpack("<f", f.read(4))[0]
+                        default_type44_6_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_6_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_6_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_7_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_7_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_7_1_1b = unpack("<f", f.read(4))[0]
+                        default_type44_7_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_7_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_7_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_8_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_8_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_8_1_1b = unpack("<f", f.read(4))[0]
+                        default_type44_8_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_8_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_8_1_1b = unpack("<h", f.read(2))[0]
+                        default_vx3_9_1_1b = unpack("<f", f.read(4))[0]
+                        default_vy3_9_1_1b = unpack("<f", f.read(4))[0]
+                        default_vz3_9_1_1b = unpack("<f", f.read(4))[0]
+                        default_type44_9_1_1b = unpack("B", f.read(1))[0]
+                        default_value13_9_1_1b = unpack("B", f.read(1))[0]
+                        default_nz3_9_1_1b = unpack("<h", f.read(2))[0]
+                    for i in range(vertexCount3):
+                        f.seek(-16,1)
+                    for i in range(1):
+                        default_vx_1_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy_1_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz_1_1_1c = unpack("<f", f.read(4))[0]
+                        default_type4_1_1_1c = unpack("B", f.read(1))[0]
+                        default_value1_1_1_1c = unpack("B", f.read(1))[0]
+                        default_nz_1_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx1_2_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy1_2_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz1_2_1_1c = unpack("<f", f.read(4))[0]
+                        default_type41_2_1_1c = unpack("B", f.read(1))[0]
+                        default_value11_2_1_1c = unpack("B", f.read(1))[0]
+                        default_nz1_2_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx2_3_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy2_3_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz2_3_1_1c = unpack("<f", f.read(4))[0]
+                        default_type42_3_1_1c = unpack("B", f.read(1))[0]
+                        default_value12_3_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_3_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_4_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_4_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_4_1_1c = unpack("<f", f.read(4))[0]
+                        default_type43_4_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_4_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_4_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_5_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_5_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_5_1_1c = unpack("<f", f.read(4))[0]
+                        default_type44_5_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_5_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_5_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_6_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_6_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_6_1_1c = unpack("<f", f.read(4))[0]
+                        default_type44_6_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_6_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_6_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_7_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_7_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_7_1_1c = unpack("<f", f.read(4))[0]
+                        default_type44_7_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_7_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_7_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_8_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_8_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_8_1_1c = unpack("<f", f.read(4))[0]
+                        default_type44_8_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_8_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_8_1_1c = unpack("<h", f.read(2))[0]
+                        default_vx3_9_1_1c = unpack("<f", f.read(4))[0]
+                        default_vy3_9_1_1c = unpack("<f", f.read(4))[0]
+                        default_vz3_9_1_1c = unpack("<f", f.read(4))[0]
+                        default_type44_9_1_1c = unpack("B", f.read(1))[0]
+                        default_value13_9_1_1c = unpack("B", f.read(1))[0]
+                        default_nz3_9_1_1c = unpack("<h", f.read(2))[0]
+                    for i in range(vertexCount3):
+                        f.seek(-16,1)
+                    for i in range(1):
+                        default_vx_1_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy_1_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz_1_1_1d = unpack("<f", f.read(4))[0]
+                        default_type4_1_1_1d = unpack("B", f.read(1))[0]
+                        default_value1_1_1_1d = unpack("B", f.read(1))[0]
+                        default_nz_1_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx1_2_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy1_2_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz1_2_1_1d = unpack("<f", f.read(4))[0]
+                        default_type41_2_1_1d = unpack("B", f.read(1))[0]
+                        default_value11_2_1_1d = unpack("B", f.read(1))[0]
+                        default_nz1_2_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx2_3_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy2_3_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz2_3_1_1d = unpack("<f", f.read(4))[0]
+                        default_type42_3_1_1d = unpack("B", f.read(1))[0]
+                        default_value12_3_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_3_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_4_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_4_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_4_1_1d = unpack("<f", f.read(4))[0]
+                        default_type43_4_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_4_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_4_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_5_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_5_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_5_1_1d = unpack("<f", f.read(4))[0]
+                        default_type44_5_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_5_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_5_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_6_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_6_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_6_1_1d = unpack("<f", f.read(4))[0]
+                        default_type44_6_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_6_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_6_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_7_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_7_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_7_1_1d = unpack("<f", f.read(4))[0]
+                        default_type44_7_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_7_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_7_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_8_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_8_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_8_1_1d = unpack("<f", f.read(4))[0]
+                        default_type44_8_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_8_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_8_1_1d = unpack("<h", f.read(2))[0]
+                        default_vx3_9_1_1d = unpack("<f", f.read(4))[0]
+                        default_vy3_9_1_1d = unpack("<f", f.read(4))[0]
+                        default_vz3_9_1_1d = unpack("<f", f.read(4))[0]
+                        default_type44_9_1_1d = unpack("B", f.read(1))[0]
+                        default_value13_9_1_1d = unpack("B", f.read(1))[0]
+                        default_nz3_9_1_1d = unpack("<h", f.read(2))[0]
+                    for i in range(vertexCount3):
+                        f.seek(-16,1)
+                    for i in range(1):
+                        default_vx_1_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy_1_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz_1_1_1e = unpack("<f", f.read(4))[0]
+                        default_type4_1_1_1e = unpack("B", f.read(1))[0]
+                        default_value1_1_1_1e = unpack("B", f.read(1))[0]
+                        default_nz_1_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx1_2_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy1_2_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz1_2_1_1e = unpack("<f", f.read(4))[0]
+                        default_type41_2_1_1e = unpack("B", f.read(1))[0]
+                        default_value11_2_1_1e = unpack("B", f.read(1))[0]
+                        default_nz1_2_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx2_3_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy2_3_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz2_3_1_1e = unpack("<f", f.read(4))[0]
+                        default_type42_3_1_1e = unpack("B", f.read(1))[0]
+                        default_value12_3_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_3_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_4_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_4_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_4_1_1e = unpack("<f", f.read(4))[0]
+                        default_type43_4_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_4_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_4_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_5_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_5_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_5_1_1e = unpack("<f", f.read(4))[0]
+                        default_type44_5_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_5_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_5_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_6_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_6_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_6_1_1e = unpack("<f", f.read(4))[0]
+                        default_type44_6_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_6_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_6_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_7_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_7_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_7_1_1e = unpack("<f", f.read(4))[0]
+                        default_type44_7_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_7_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_7_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_8_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_8_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_8_1_1e = unpack("<f", f.read(4))[0]
+                        default_type44_8_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_8_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_8_1_1e = unpack("<h", f.read(2))[0]
+                        default_vx3_9_1_1e = unpack("<f", f.read(4))[0]
+                        default_vy3_9_1_1e = unpack("<f", f.read(4))[0]
+                        default_vz3_9_1_1e = unpack("<f", f.read(4))[0]
+                        default_type44_9_1_1e = unpack("B", f.read(1))[0]
+                        default_value13_9_1_1e = unpack("B", f.read(1))[0]
+                        default_nz3_9_1_1e = unpack("<h", f.read(2))[0]
                     _00_n_offset3_default6 = unpack("<I", f.read(4))[0]
                     if _00_n_offset3_default6 == 16777473:
                         _00_n_offset4_default6 = unpack("<I", f.read(4))[0]
                         if _00_n_offset4_default6 == 335545088:
+                            if default_type4_1_1_1e is 1:
+                                if default_type41_2_1_1e is 1:
+                                    if default_type42_3_1_1e is 0:
+                                        if default_type43_4_1_1e is 1:
+                                            if default_type44_5_1_1e is 1:
+                                                if default_type44_6_1_1e is 0:
+                                                    if default_type44_7_1_1e is 1:
+                                                        if default_type44_8_1_1e is 1:
+                                                            if default_type44_9_1_1e is 0:
+                                                                verts_def6e.append([default_vx_1_1_1e,default_vz_1_1_1e,default_vy_1_1_1e])
+                                                                verts_def6e.append([default_vx1_2_1_1e,default_vz1_2_1_1e,default_vy1_2_1_1e])
+                                                                verts_def6e.append([default_vx2_3_1_1e,default_vz2_3_1_1e,default_vy2_3_1_1e])
+                                                                verts_def6e.append([default_vx3_4_1_1e,default_vz3_4_1_1e,default_vy3_4_1_1e])
+                                                                verts_def6e.append([default_vx3_5_1_1e,default_vz3_5_1_1e,default_vy3_5_1_1e])
+                                                                verts_def6e.append([default_vx3_6_1_1e,default_vz3_6_1_1e,default_vy3_6_1_1e])
+                                                                verts_def6e.append([default_vx3_7_1_1e,default_vz3_7_1_1e,default_vy3_7_1_1e])
+                                                                verts_def6e.append([default_vx3_8_1_1e,default_vz3_8_1_1e,default_vy3_8_1_1e])
+                                                                verts_def6e.append([default_vx3_9_1_1e,default_vz3_9_1_1e,default_vy3_9_1_1e])
+
+                                                                fa_def6e+=1*9
+                                                                fb_def6e+=1*9
+                                                                fc_def6e+=1*9
+                                                                fd_def6e+=1*9
+                                                                fe_def6e+=1*9
+                                                                ff_def6e+=1*9
+                                                                fg_def6e+=1*9
+                                                                fh_def6e+=1*9
+                                                                fi_def6e+=1*9
+                                                                faces_def6e.append([fa_def6e,fb_def6e,fc_def6e])
+                                                                faces_def6e.append([fd_def6e,fe_def6e,ff_def6e])
+                                                                faces_def6e.append([fg_def6e,fh_def6e,fi_def6e])
+                            if default_type4_1_1_1d is 1:
+                                if default_type41_2_1_1d is 1:
+                                    if default_type42_3_1_1d is 0:
+                                        if default_type43_4_1_1d is 0:
+                                            if default_type44_5_1_1d is 0:
+                                                if default_type44_6_1_1d is 0:
+                                                    if default_type44_7_1_1d is 1:
+                                                        if default_type44_8_1_1d is 1:
+                                                            if default_type44_9_1_1d is 0:
+                                                                verts_def6d.append([default_vx_1_1_1d,default_vz_1_1_1d,default_vy_1_1_1d])
+                                                                verts_def6d.append([default_vx1_2_1_1d,default_vz1_2_1_1d,default_vy1_2_1_1d])
+                                                                verts_def6d.append([default_vx2_3_1_1d,default_vz2_3_1_1d,default_vy2_3_1_1d])
+                                                                verts_def6d.append([default_vx3_4_1_1d,default_vz3_4_1_1d,default_vy3_4_1_1d])
+                                                                verts_def6d.append([default_vx3_5_1_1d,default_vz3_5_1_1d,default_vy3_5_1_1d])
+                                                                verts_def6d.append([default_vx3_6_1_1d,default_vz3_6_1_1d,default_vy3_6_1_1d])
+                                                                verts_def6d.append([default_vx3_7_1_1d,default_vz3_7_1_1d,default_vy3_7_1_1d])
+                                                                verts_def6d.append([default_vx3_8_1_1d,default_vz3_8_1_1d,default_vy3_8_1_1d])
+                                                                verts_def6d.append([default_vx3_9_1_1d,default_vz3_9_1_1d,default_vy3_9_1_1d])
+
+                                                                fa_def6d+=1*9
+                                                                fb_def6d+=1*9
+                                                                fc_def6d+=1*9
+                                                                fd_def6d+=1*9
+                                                                fe_def6d+=1*9
+                                                                ff_def6d+=1*9
+                                                                fg_def6d+=1*9
+                                                                fh_def6d+=1*9
+                                                                fi_def6d+=1*9
+                                                                fj_def6d+=1*9
+                                                                fk_def6d+=1*9
+                                                                fl_def6d+=1*9
+                                                                fm_def6d+=1*9
+                                                                fn_def6d+=1*9
+                                                                fo_def6d+=1*9
+                                                                faces_def6d.append([fa_def6d,fb_def6d,fc_def6d])
+                                                                faces_def6d.append([fd_def6d,fe_def6d,ff_def6d])
+                                                                faces_def6d.append([fg_def6d,fh_def6d,fi_def6d])
+                                                                faces_def6d.append([fj_def6d,fk_def6d,fl_def6d])
+                                                                faces_def6d.append([fm_def6d,fn_def6d,fo_def6d])
+                            if default_type4_1_1_1c is 1:
+                                if default_type41_2_1_1c is 1:
+                                    if default_type42_3_1_1c is 0:
+                                        if default_type43_4_1_1c is 0:
+                                            if default_type44_5_1_1c is 0:
+                                                if default_type44_6_1_1c is 1:
+                                                    if default_type44_7_1_1c is 1:
+                                                        if default_type44_8_1_1c is 0:
+                                                            if default_type44_9_1_1c is 0:
+                                                                verts_def6c.append([default_vx_1_1_1c,default_vz_1_1_1c,default_vy_1_1_1c])
+                                                                verts_def6c.append([default_vx1_2_1_1c,default_vz1_2_1_1c,default_vy1_2_1_1c])
+                                                                verts_def6c.append([default_vx2_3_1_1c,default_vz2_3_1_1c,default_vy2_3_1_1c])
+                                                                verts_def6c.append([default_vx3_4_1_1c,default_vz3_4_1_1c,default_vy3_4_1_1c])
+                                                                verts_def6c.append([default_vx3_5_1_1c,default_vz3_5_1_1c,default_vy3_5_1_1c])
+                                                                verts_def6c.append([default_vx3_6_1_1c,default_vz3_6_1_1c,default_vy3_6_1_1c])
+                                                                verts_def6c.append([default_vx3_7_1_1c,default_vz3_7_1_1c,default_vy3_7_1_1c])
+                                                                verts_def6c.append([default_vx3_8_1_1c,default_vz3_8_1_1c,default_vy3_8_1_1c])
+                                                                verts_def6c.append([default_vx3_9_1_1c,default_vz3_9_1_1c,default_vy3_9_1_1c])
+
+                                                                fa_def6c+=1*9
+                                                                fb_def6c+=1*9
+                                                                fc_def6c+=1*9
+                                                                fd_def6c+=1*9
+                                                                fe_def6c+=1*9
+                                                                ff_def6c+=1*9
+                                                                fg_def6c+=1*9
+                                                                fh_def6c+=1*9
+                                                                fi_def6c+=1*9
+                                                                fj_def6c+=1*9
+                                                                fk_def6c+=1*9
+                                                                fl_def6c+=1*9
+                                                                fm_def6c+=1*9
+                                                                fn_def6c+=1*9
+                                                                fo_def6c+=1*9
+                                                                faces_def6c.append([fa_def6c,fb_def6c,fc_def6c])
+                                                                faces_def6c.append([fd_def6c,fe_def6c,ff_def6c])
+                                                                faces_def6c.append([fg_def6c,fh_def6c,fi_def6c])
+                                                                faces_def6c.append([fj_def6c,fk_def6c,fl_def6c])
+                                                                faces_def6c.append([fm_def6c,fn_def6c,fo_def6c])
+                            if default_type4_1_1_1b is 1:
+                                if default_type41_2_1_1b is 1:
+                                    if default_type42_3_1_1b is 0:
+                                        if default_type43_4_1_1b is 0:
+                                            if default_type44_5_1_1b is 1:
+                                                if default_type44_6_1_1b is 1:
+                                                    if default_type44_7_1_1b is 0:
+                                                        if default_type44_8_1_1b is 0:
+                                                            if default_type44_9_1_1b is 0:
+                                                                verts_def6b.append([default_vx_1_1_1b,default_vz_1_1_1b,default_vy_1_1_1b])
+                                                                verts_def6b.append([default_vx1_2_1_1b,default_vz1_2_1_1b,default_vy1_2_1_1b])
+                                                                verts_def6b.append([default_vx2_3_1_1b,default_vz2_3_1_1b,default_vy2_3_1_1b])
+                                                                verts_def6b.append([default_vx3_4_1_1b,default_vz3_4_1_1b,default_vy3_4_1_1b])
+                                                                verts_def6b.append([default_vx3_5_1_1b,default_vz3_5_1_1b,default_vy3_5_1_1b])
+                                                                verts_def6b.append([default_vx3_6_1_1b,default_vz3_6_1_1b,default_vy3_6_1_1b])
+                                                                verts_def6b.append([default_vx3_7_1_1b,default_vz3_7_1_1b,default_vy3_7_1_1b])
+                                                                verts_def6b.append([default_vx3_8_1_1b,default_vz3_8_1_1b,default_vy3_8_1_1b])
+                                                                verts_def6b.append([default_vx3_9_1_1b,default_vz3_9_1_1b,default_vy3_9_1_1b])
+
+                                                                fa_def6b+=1*9
+                                                                fb_def6b+=1*9
+                                                                fc_def6b+=1*9
+                                                                fd_def6b+=1*9
+                                                                fe_def6b+=1*9
+                                                                ff_def6b+=1*9
+                                                                fg_def6b+=1*9
+                                                                fh_def6b+=1*9
+                                                                fi_def6b+=1*9
+                                                                fj_def6b+=1*9
+                                                                fk_def6b+=1*9
+                                                                fl_def6b+=1*9
+                                                                fm_def6b+=1*9
+                                                                fn_def6b+=1*9
+                                                                fo_def6b+=1*9
+                                                                faces_def6b.append([fa_def6b,fb_def6b,fc_def6b])
+                                                                faces_def6b.append([fd_def6b,fe_def6b,ff_def6b])
+                                                                faces_def6b.append([fg_def6b,fh_def6b,fi_def6b])
+                                                                faces_def6b.append([fj_def6b,fk_def6b,fl_def6b])
+                                                                faces_def6b.append([fm_def6b,fn_def6b,fo_def6b])
                             if default_type4_1_1_1a is 1:
                                 if default_type41_2_1_1a is 1:
                                     if default_type42_3_1_1a is 0:
@@ -1210,6 +1675,27 @@ def wholeChunk1_default(f):
                                                                 verts_def6a.append([default_vx3_7_1_1a,default_vz3_7_1_1a,default_vy3_7_1_1a])
                                                                 verts_def6a.append([default_vx3_8_1_1a,default_vz3_8_1_1a,default_vy3_8_1_1a])
                                                                 verts_def6a.append([default_vx3_9_1_1a,default_vz3_9_1_1a,default_vy3_9_1_1a])
+
+                                                                fa_def6a+=1*9
+                                                                fb_def6a+=1*9
+                                                                fc_def6a+=1*9
+                                                                fd_def6a+=1*9
+                                                                fe_def6a+=1*9
+                                                                ff_def6a+=1*9
+                                                                fg_def6a+=1*9
+                                                                fh_def6a+=1*9
+                                                                fi_def6a+=1*9
+                                                                fj_def6a+=1*9
+                                                                fk_def6a+=1*9
+                                                                fl_def6a+=1*9
+                                                                fm_def6a+=1*9
+                                                                fn_def6a+=1*9
+                                                                fo_def6a+=1*9
+                                                                faces_def6a.append([fa_def6a,fb_def6a,fc_def6a])
+                                                                faces_def6a.append([fd_def6a,fe_def6a,ff_def6a])
+                                                                faces_def6a.append([fg_def6a,fh_def6a,fi_def6a])
+                                                                faces_def6a.append([fj_def6a,fk_def6a,fl_def6a])
+                                                                faces_def6a.append([fm_def6a,fn_def6a,fo_def6a])
                             if default_type4_1_1_1 is 1:
                                 if default_type41_2_1_1 is 1:
                                     if default_type42_3_1_1 is 0:
@@ -1257,7 +1743,3 @@ def wholeChunk1_default(f):
                                                                 faces_def6.append([fm_def6,fn_def6,fo_def6])
                                                                 faces_def6.append([fp_def6,fq_def6,fr_def6])
                                                                 faces_def6.append([fs_def6,ft_def6,fu_def6])
-                                                            
-
-                                
-                            
