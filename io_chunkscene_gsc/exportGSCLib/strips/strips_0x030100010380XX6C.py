@@ -393,6 +393,7 @@ def vertices_0x03010010380XX6C_(f):
     smooth_Index=-1
     flatIndex=-1
     for i, obdata in enumerate(bpy.data.meshes):
+        
         if len(obdata.vertices) == 3:
             f.write(pack("<I", 4))
             f.write(pack("<I", 0))
@@ -693,13 +694,11 @@ def vertices_0x03010010380XX6C_(f):
             indexFaces = -1
             facesAAA=[]
             a=0
-            normals_=[]
             for v in obdata.vertices:
                 f.write(pack("<f", v.co.x))
                 f.write(pack("<f", v.co.z))
                 f.write(pack("<f", v.co.y))
                 f.write(pack("<f", 0))
-                normals_.append([v.normal.x,v.normal.y,v.normal.z])
             for facs in obdata.polygons:
                 a=facs.vertices[0]
                 b=facs.vertices[1]
@@ -2332,7 +2331,7 @@ def vertices_0x03010010380XX6C_(f):
                     except:
                         AttributeError
 
-            f.write(pack("<H", len(obdata.vertices)*2))
+            f.write(pack("<H", len(obdata.vertices)*2-3))
             
             f.write(pack("<H", 24581))
             f.write(pack("<I", 0))
@@ -2702,35 +2701,58 @@ def vertices_0x03010010380XX6C_(f):
                 a=facs.vertices[0]
                 b=facs.vertices[1]
                 c=facs.vertices[2]
-                faces3.append([a,b,c])
-                if faces3[0:23] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [6, 7, 8], [6, 5, 7], [8, 7, 9], [8, 9, 10]]:
+                faces3.append(sorted([a,b,c]))
+                if faces3[0:23] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [4, 5, 6], [3, 4, 5], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
                 elif faces3[0:23] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 7], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [4, 5, 6], [4, 3, 5], [6, 7, 8], [6, 5, 7], [8, 7, 9], [8, 9, 10]]:
+                elif faces3[0:17] == [[0, 1, 2], [4, 5, 6], [3, 4, 5], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [2, 1, 3], [4, 5, 6], [6, 7, 8], [6, 5, 7], [8, 9, 10], [8, 7, 9]]:
+                elif faces3[0:17] == [[0, 1, 2], [3, 4, 5], [4, 5, 6], [5, 6, 7], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [6, 7, 8], [6, 5, 7], [8, 9, 10], [8, 7, 9]]:
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [5, 6, 7], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 3, 5], [6, 7, 8], [8, 7, 9], [8, 9, 10]]:
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [5, 6, 7], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [3, 4, 5], [6, 7, 8], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [8, 7, 9], [8, 9, 10]]:
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [4, 5, 6], [3, 4, 5], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [6, 5, 7], [8, 9, 10]]:
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:17] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [4, 5, 6], [3, 4, 5], [5, 6, 7], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [4, 3, 5], [6, 7, 8], [8, 7, 9], [8, 9, 10]]:
+                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 7], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [[0, 1, 2], [3, 4, 5], [6, 7, 8], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [4, 3, 5], [4, 5, 6], [8, 9, 10], [8, 7, 9]]:
+                elif faces3[0:11] == [[0, 1, 2], [3, 4, 5], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [[0, 1, 2], [4, 5, 6], [3, 4, 5], [8, 9, 10], [7, 8, 9]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [4, 3, 5], [4, 5, 6], [6, 5, 7], [8, 9, 10]]:
+                elif faces3[0:11] == [[0, 1, 2], [3, 4, 5], [4, 5, 6], [7, 8, 9], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [0, 1, 2], [4, 5, 6], [3, 4, 5], [5, 6, 7], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [2, 1, 3], [4, 5, 6], [8, 7, 9], [8, 9, 10]]:
+                elif faces3[0:11] == [0, 1, 2], [3, 4, 5], [4, 5, 6], [5, 6, 7], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [7, 8, 9], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [2, 1, 3], [4, 5, 6], [6, 5, 7], [8, 9, 10]]:
+                elif faces3[0:11] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [5, 6, 7], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
-                elif faces3[0:11] == [[0, 1, 2], [2, 1, 3], [2, 3, 4], [6, 5, 7], [8, 9, 10]]:
+                elif faces3[0:11] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [5, 6, 7], [8, 9, 10]]:
                     f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [[0, 1, 2], [2, 3, 4], [1, 2, 3], [5, 6, 7], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+                elif faces3[0:11] == [[0, 1, 2], [1, 2, 3], [2, 3, 4], [5, 6, 7], [8, 9, 10]]:
+                    f.seek(-176,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
+
 
             iiiiiindexb=0
             if iiiiiindexb == 0:
@@ -2740,9 +2762,24 @@ def vertices_0x03010010380XX6C_(f):
                     f.write(pack("B", 128))
                     f.write(pack("B", len(obdata.vertices)))
                     f.write(pack("B", 101))
+                    i8=0
                     for v in obdata.vertices:
                         f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[v.index].uv[0])))
                         f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[v.index].uv[1])))
+                        i8+=1
+                        if i8 == 11:
+                            if len(obdata.polygons) == 9:
+                                f.seek(-44,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                f.seek(-44,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[4].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[10].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[10].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-9].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-9].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-7].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-7].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-4].uv[1])))
+                            elif len(obdata.polygons) == 7:
+                                f.seek(-44,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                if faces3[0:17] == [[0, 1, 2], [4, 5, 6], [3, 4, 5], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
+                                    f.seek(-44,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[7].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[7].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[6].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[6].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[8].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[8].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[9].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[9].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[10].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[10].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-4].uv[1])))
+                                elif faces3[0:17] == [[0, 1, 2], [3, 4, 5], [4, 5, 6], [5, 6, 7], [6, 7, 8], [7, 8, 9], [8, 9, 10]]:
+                                    f.seek(-44,1);f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[0].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[0].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[1].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[1].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[2].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[2].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[7].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[7].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[6].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[6].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[8].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[8].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[9].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[9].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[10].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[10].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-3].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-3].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-5].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-5].uv[1])));f.write(pack("<h", int(4096*uv_layerABCDEFGHIJx[-4].uv[0])));f.write(pack("<h", -int(4096*uv_layerABCDEFGHIJx[-4].uv[1])))
+                                elif faces3[0:17] == [[0, 1, 2], [1, 2, 3], [4, 5, 6], [6, 7, 8], [5, 6, 7], [8, 9, 10], [7, 8, 9]]:
+                                    f.seek(-44,1)
+                                
                 except:
                     AttributeError
                 iiiiiindexb+=1
@@ -2753,11 +2790,19 @@ def vertices_0x03010010380XX6C_(f):
                         f.write(pack("B", 192))
                         f.write(pack("B", len(obdata.vertices)))
                         f.write(pack("B", 110))
+                        ic8=0
                         for v in obdata.vertices:
                             f.write(pack("B", int(127*color_layerABCDEFGHIJx[v.index].color[0])))
                             f.write(pack("B", int(127*color_layerABCDEFGHIJx[v.index].color[1])))
                             f.write(pack("B", int(127*color_layerABCDEFGHIJx[v.index].color[2])))
                             f.write(pack("B", int(127*color_layerABCDEFGHIJx[v.index].color[3])))
+                            ic8+=1
+                            if ic8 == 11:
+                                if len(obdata.polygons) == 9:
+                                    f.seek(-44,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+                                elif len(obdata.polygons) == 7:
+                                    f.seek(-44,1);f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0));f.write(pack("B", 0))
+
                     except:
                         AttributeError
             f.write(pack("B", 1))
@@ -4158,76 +4203,7 @@ def vertices_0x03010010380XX6C_(f):
                 elif faces9[0:29] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [6, 7, 8], [6, 5, 7], [10, 9, 11], [12, 13, 14], [14, 15, 16], [14, 13, 15]]:
                     f.seek(-272,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
                 elif faces9[0:29] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [6, 7, 8], [6, 5, 7], [10, 11, 12], [10, 9, 11], [14, 15, 16], [14, 13, 15]]:
-                    f.seek(-272,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 1))
-                    f.write(pack("B", 128))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-                    f.seek(12,1)
-                    f.write(pack("B", 0))
-                    f.write(pack("B", 0))
-                    f.seek(2,1)
-
+                    f.seek(-272,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 1));f.write(pack("B", 128));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1);f.seek(12,1);f.write(pack("B", 0));f.write(pack("B", 0));f.seek(2,1)
                 elif faces9[0:29] == [[0, 1, 2], [2, 3, 4], [2, 1, 3], [4, 5, 6], [4, 3, 5], [6, 7, 8], [6, 5, 7], [10, 11, 12], [10, 9, 11], [12, 11, 13], [14, 15, 16]]:
                     f.seek(-272,1)
                     f.seek(12,1)
